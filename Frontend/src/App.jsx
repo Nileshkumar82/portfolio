@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import profileImage from './assets/profile-photo.png';
 
 const navItems = [
@@ -7,6 +7,7 @@ const navItems = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'training', label: 'Training' },
   { id: 'certificates', label: 'Certificates' },
   { id: 'achievements', label: 'Achievements' },
   { id: 'education', label: 'Education' },
@@ -14,29 +15,37 @@ const navItems = [
   { id: 'contact', label: 'Contact' },
 ];
 
-const typingWords = ['Full Stack Developer', 'MERN Developer', 'Problem Solver'];
+const typingWords = ['Full Stack Developer', 'MERN Developer', 'AI-Integrated Web Developer'];
 
 const aboutPoints = [
   'Passionate full stack developer focused on clean user experiences and reliable engineering.',
-  'Skilled in the MERN stack with hands-on project experience across frontend and backend.',
-  'Strong problem-solving mindset built through regular DSA and coding challenge practice.',
-  'Especially interested in backend systems, API design, authentication, and scalable architecture.',
+  'Skilled in the MERN stack with hands-on project experience across frontend, backend, and AI API integrations.',
+  'Strong problem-solving mindset built through DSA training and consistent coding challenge practice.',
+  'Especially interested in backend systems, REST APIs, authentication, and scalable architecture.',
 ];
 
 const skillGroups = [
-  { title: 'Languages', items: ['C', 'C++', 'JavaScript', 'Java', 'PHP'] },
-  { title: 'Frontend', items: ['HTML', 'CSS', 'Tailwind CSS', 'React'] },
-  { title: 'Backend', items: ['Node.js', 'Express.js'] },
+  { title: 'Languages', items: ['C', 'C++', 'Python', 'JavaScript', 'PHP', 'Java'] },
+  { title: 'Frontend', items: ['HTML', 'CSS', 'Tailwind CSS', 'React.js'] },
+  { title: 'Backend', items: ['Node.js', 'Express.js', 'REST APIs', 'JWT'] },
   { title: 'Database', items: ['MongoDB', 'MySQL'] },
-  { title: 'Tools', items: ['Postman', 'Git'] },
+  { title: 'Tools & Platforms', items: ['Postman', 'Figma', 'Git', 'GitHub'] },
+  { title: 'Soft Skills', items: ['Problem Solving', 'Teamwork', 'Adaptability', 'Leadership'] },
 ];
 
 const projects = [
   {
+    title: 'Fair Slot',
+    description:
+      'Full-stack slot booking system that allocates available slots transparently, reduces booking conflicts, and improves access to limited resources.',
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'bcrypt.js'],
+    github: 'https://github.com/Nileshkumar82',
+  },
+  {
     title: 'AI Career Path',
     description:
-      'AI-based career guidance platform that suggests career paths, skill roadmaps, and personalized learning direction.',
-    tech: ['MERN', 'Gemini API', 'JWT', 'MongoDB'],
+      'AI-driven career guidance platform that analyzes user input to generate personalized career paths, role suggestions, learning paths, and future career insights.',
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'Google Gemini API', 'JWT'],
     github: 'https://github.com/Nileshkumar82',
   },
   {
@@ -48,10 +57,19 @@ const projects = [
   },
 ];
 
+const training = [
+  {
+    title: 'Data Structure and Algorithm',
+    provider: 'Cipher School',
+    detail:
+      'Learned core DSA concepts including arrays, linked lists, stacks, queues, trees, heaps, graphs, recursion, backtracking, greedy methods, and dynamic programming.',
+  },
+];
+
 const certificates = [
-  { title: 'Cloud Computing', provider: 'NPTEL', link: '#' },
-  { title: 'Networking', provider: 'Coursera', link: '#' },
-  { title: 'Hardware & OS', provider: 'Coursera', link: '#' },
+  { title: 'The Bits and Bytes of Computer Networking', provider: 'Coursera', link: '#' },
+  { title: 'Introduction to Hardware and Operating Systems', provider: 'Coursera', link: '#' },
+  { title: 'Introduction to Cloud Computing', provider: 'NPTEL', link: '#' },
 ];
 
 const achievements = [
@@ -68,12 +86,12 @@ const education = [
 ];
 
 const resumeHighlights = [
-  'Full Stack Developer (MERN) with a strong foundation in backend systems and API development.',
-  'Comfortable building responsive interfaces, authentication flows, and database-driven web apps.',
-  'Focused on scalable engineering, clean UI, and problem solving through DSA practice.',
+  'Full Stack Developer with a strong foundation in MERN development, backend systems, and REST API design.',
+  'Comfortable building responsive interfaces, authentication flows, and database-driven web apps with MongoDB and MySQL.',
+  'Focused on scalable engineering, clean UI, secure data handling, and problem solving through DSA practice.',
 ];
 
-const quickSkills = ['React', 'Node.js', 'Express', 'MongoDB', 'JWT', 'Tailwind CSS', 'Java'];
+const quickSkills = ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'Python', 'Java'];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -176,7 +194,7 @@ function Starfield() {
 
 function SectionHeading({ eyebrow, title, description }) {
   return (
-    <motion.div
+    <Motion.div
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: 0.3 }}
@@ -186,7 +204,7 @@ function SectionHeading({ eyebrow, title, description }) {
       <p className="section-eyebrow">{eyebrow}</p>
       <h2 className="mt-4 text-4xl font-bold tracking-tight text-white md:text-5xl">{title}</h2>
       <p className="mt-5 text-base leading-8 text-slate-300 md:text-lg">{description}</p>
-    </motion.div>
+    </Motion.div>
   );
 }
 
@@ -212,7 +230,7 @@ function TiltCard({ children, className = '' }) {
   }
 
   return (
-    <motion.div
+    <Motion.div
       className={className}
       style={{ transform }}
       onMouseMove={handleMove}
@@ -221,13 +239,13 @@ function TiltCard({ children, className = '' }) {
       transition={{ duration: 0.2 }}
     >
       {children}
-    </motion.div>
+    </Motion.div>
   );
 }
 
 function CountBadge({ value, suffix, label, delay }) {
   return (
-    <motion.div
+    <Motion.div
       custom={delay}
       variants={fadeUp}
       initial="hidden"
@@ -241,7 +259,7 @@ function CountBadge({ value, suffix, label, delay }) {
         <span className="text-xl text-indigo-200">{suffix}</span>
       </p>
       <p className="mt-3 text-sm uppercase tracking-[0.22em] text-slate-300">{label}</p>
-    </motion.div>
+    </Motion.div>
   );
 }
 
@@ -329,7 +347,7 @@ function App() {
           data-section
           className="section-card hero-grid min-h-[94vh] items-center overflow-hidden"
         >
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
@@ -343,7 +361,7 @@ function App() {
             </div>
             <p className="hero-copy mt-8 max-w-2xl">
               I build scalable and efficient web applications with a strong focus on backend
-              architecture, API development, and polished frontend experiences.
+              architecture, REST API development, authentication, and polished frontend experiences.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -362,9 +380,9 @@ function App() {
                 Contact Me
               </a>
             </div>
-          </motion.div>
+          </Motion.div>
 
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, x: 30, scale: 0.95 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.1 }}
@@ -383,7 +401,7 @@ function App() {
                 <div className="relative z-10 mt-8 grid gap-4 md:grid-cols-2">
                   <div className="mini-panel">
                     <p className="mini-label">Focus</p>
-                    <p className="mini-value">MERN + APIs</p>
+                    <p className="mini-value">MERN + REST APIs</p>
                   </div>
                   <div className="mini-panel">
                     <p className="mini-label">Strength</p>
@@ -392,7 +410,7 @@ function App() {
                 </div>
               </div>
             </TiltCard>
-          </motion.div>
+          </Motion.div>
         </section>
 
         <section id="about" data-section className="section-card">
@@ -403,7 +421,7 @@ function App() {
           />
 
           <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-            <motion.div
+            <Motion.div
               custom={0.05}
               variants={fadeUp}
               initial="hidden"
@@ -419,9 +437,9 @@ function App() {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </Motion.div>
 
-            <motion.div
+            <Motion.div
               custom={0.12}
               variants={fadeUp}
               initial="hidden"
@@ -441,7 +459,7 @@ function App() {
                 <p className="stat-label">Problem Solving</p>
                 <p className="stat-value">DSA Driven</p>
               </div>
-            </motion.div>
+            </Motion.div>
           </div>
         </section>
 
@@ -454,7 +472,7 @@ function App() {
 
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {skillGroups.map((group, index) => (
-              <motion.div
+              <Motion.div
                 key={group.title}
                 custom={index * 0.07}
                 variants={fadeUp}
@@ -475,7 +493,7 @@ function App() {
                     </div>
                   </div>
                 </TiltCard>
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
         </section>
@@ -489,7 +507,7 @@ function App() {
 
           <div className="grid gap-6 lg:grid-cols-2">
             {projects.map((project, index) => (
-              <motion.div
+              <Motion.div
                 key={project.title}
                 custom={index * 0.08}
                 variants={fadeUp}
@@ -522,7 +540,33 @@ function App() {
                     </div>
                   </article>
                 </TiltCard>
-              </motion.div>
+              </Motion.div>
+            ))}
+          </div>
+        </section>
+
+        <section id="training" data-section className="section-card">
+          <SectionHeading
+            eyebrow="Training"
+            title="Data structures practice that strengthens implementation choices"
+            description="Focused training in problem solving, optimization, and core data structures used in everyday software engineering."
+          />
+
+          <div className="grid gap-6">
+            {training.map((item, index) => (
+              <Motion.div
+                key={item.title}
+                custom={index * 0.08}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.25 }}
+                className="glass-panel content-card"
+              >
+                <p className="section-eyebrow">{item.provider}</p>
+                <h3 className="mt-5 text-3xl font-semibold text-white">{item.title}</h3>
+                <p className="mt-5 text-base leading-8 text-slate-300">{item.detail}</p>
+              </Motion.div>
             ))}
           </div>
         </section>
@@ -536,7 +580,7 @@ function App() {
 
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {certificates.map((certificate, index) => (
-              <motion.a
+              <Motion.a
                 key={certificate.title}
                 href={certificate.link}
                 custom={index * 0.08}
@@ -553,7 +597,7 @@ function App() {
                 <span className="mt-8 inline-flex text-sm font-semibold text-indigo-200">
                   View certificate
                 </span>
-              </motion.a>
+              </Motion.a>
             ))}
           </div>
         </section>
@@ -587,7 +631,7 @@ function App() {
 
           <div className="grid gap-6 md:grid-cols-3">
             {education.map((item, index) => (
-              <motion.div
+              <Motion.div
                 key={item.title}
                 custom={index * 0.08}
                 variants={fadeUp}
@@ -598,7 +642,7 @@ function App() {
               >
                 <h3 className="text-2xl font-semibold text-white">{item.title}</h3>
                 <p className="mt-4 text-lg text-indigo-200">{item.detail}</p>
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
         </section>
@@ -611,7 +655,7 @@ function App() {
           />
 
           <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-            <motion.div
+            <Motion.div
               custom={0.04}
               variants={fadeUp}
               initial="hidden"
@@ -630,9 +674,9 @@ function App() {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </Motion.div>
 
-            <motion.div
+            <Motion.div
               custom={0.1}
               variants={fadeUp}
               initial="hidden"
@@ -643,6 +687,12 @@ function App() {
               <div className="glass-panel contact-info-card">
                 <p className="mini-label">Email</p>
                 <p className="mini-value break-all">singhnilesh852117@gmail.com</p>
+              </div>
+              <div className="glass-panel contact-info-card">
+                <p className="mini-label">Mobile</p>
+                <a href="tel:+918521176974" className="mini-value hover:text-indigo-200">
+                  +91-8521176974
+                </a>
               </div>
               <div className="glass-panel contact-info-card">
                 <p className="mini-label">GitHub</p>
@@ -674,7 +724,7 @@ function App() {
               >
                 Download Resume
               </a>
-            </motion.div>
+            </Motion.div>
           </div>
         </section>
 
@@ -686,7 +736,7 @@ function App() {
           />
 
           <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-            <motion.div
+            <Motion.div
               custom={0.04}
               variants={fadeUp}
               initial="hidden"
@@ -697,6 +747,12 @@ function App() {
               <div className="glass-panel contact-info-card">
                 <p className="mini-label">Email</p>
                 <p className="mini-value break-all">singhnilesh852117@gmail.com</p>
+              </div>
+              <div className="glass-panel contact-info-card">
+                <p className="mini-label">Mobile</p>
+                <a href="tel:+918521176974" className="mini-value hover:text-indigo-200">
+                  +91-8521176974
+                </a>
               </div>
               <div className="glass-panel contact-info-card">
                 <p className="mini-label">GitHub</p>
@@ -720,9 +776,9 @@ function App() {
                   linkedin.com/in/nilesh-kumar-singh85
                 </a>
               </div>
-            </motion.div>
+            </Motion.div>
 
-            <motion.form
+            <Motion.form
               custom={0.1}
               variants={fadeUp}
               initial="hidden"
@@ -761,7 +817,7 @@ function App() {
               <button type="submit" className="hero-button hero-button-primary mt-8">
                 Send Message
               </button>
-            </motion.form>
+            </Motion.form>
           </div>
         </section>
       </main>
