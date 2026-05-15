@@ -56,13 +56,13 @@ const certificates = [
 
 const achievements = [
   { value: '50', suffix: 'Days', label: 'LeetCode Challenge' },
-  { value: '3', suffix: 'Star', label: 'HackerRank' },
+  { value: '5', suffix: 'Star', label: 'HackerRank' },
   { value: '93', suffix: '%', label: 'CodeChef Java' },
   { value: '86', suffix: '%', label: 'CodeChef C++' },
 ];
 
 const education = [
-  { title: 'B.Tech CSE - LPU', detail: 'CGPA: 7.32' },
+  { title: 'B.Tech CSE - LPU', detail: 'CGPA: 7.54' },
   { title: 'Intermediate', detail: '82.2%' },
   { title: 'Matriculation', detail: '85%' },
 ];
